@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Bot Detection</title>
+</head>
+<body>
+    <h1>Test du système de détection de bots</h1>
+
+    <h2>1. Test de l'edge function directement</h2>
+    <p>Ouvrez dans votre navigateur :</p>
+    <pre>https://cpwfgiqanzcomixsijqc.supabase.co/functions/v1/prerender?path=/lesson/1e435e2b-c0ec-4668-916f-e0ebcfdb6571</pre>
+    <p>✅ Vous devriez voir le titre "Melakhim 1 Chapitre 10" et le contenu complet</p>
+
+    <h2>2. Test du bot-detector.php</h2>
+    <p>Pour tester que bot-detector.php fonctionne sur votre serveur, exécutez dans le terminal :</p>
+    <pre>
+# Test en local (si vous avez PHP)
+php bot-detector.php
+
+# Test sur le serveur de production
+curl -A "Googlebot" https://torademy.com/lesson/1e435e2b-c0ec-4668-916f-e0ebcfdb6571
+    </pre>
+
+    <h2>3. Vérification des headers</h2>
+    <p>Pour vérifier que le bot-detector.php est bien appelé :</p>
+    <pre>curl -I -A "Googlebot" https://torademy.com/lesson/1e435e2b-c0ec-4668-916f-e0ebcfdb6571</pre>
+    <p>Cherchez le header <code>X-Prerendered: true</code></p>
+
+    <h2>4. Test dans Google Search Console</h2>
+    <ol>
+        <li>Allez sur <a href="https://search.google.com/search-console">Google Search Console</a></li>
+        <li>Sélectionnez votre propriété torademy.com</li>
+        <li>Menu "Inspection d'URL"</li>
+        <li>Entrez : <code>https://torademy.com/lesson/1e435e2b-c0ec-4668-916f-e0ebcfdb6571</code></li>
+        <li>Cliquez sur "Tester l'URL en direct"</li>
+        <li>Regardez le HTML rendu - il doit contenir le titre et le contenu complet</li>
+    </ol>
+
+    <h2>5. Déploiement sur le serveur</h2>
+    <p>Si ce n'est pas déjà fait, assurez-vous que ces fichiers sont sur votre serveur :</p>
+    <ul>
+        <li>✅ bot-detector.php (à la racine du site)</li>
+        <li>✅ .htaccess (à la racine du site)</li>
+    </ul>
+
+    <p><strong>Note importante :</strong> Si vous utilisez .htaccess-new, renommez-le en .htaccess</p>
+</body>
+</html>

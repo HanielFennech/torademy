@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Bolt generated files
+.bolt/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temp files
+*.timestamp-*.mjs
+
+# Android build output
+android/app/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/build/
+
+# Supabase
+supabase/.branches/
+supabase/.temp/

@@ -1,0 +1,27 @@
+# Torademy - Robots.txt
+User-agent: *
+
+# Allow indexing of public pages
+Allow: /
+Allow: /daf-yomi
+Allow: /dafyomi
+Allow: /lesson/*
+Allow: /book/*
+Allow: /booktheme/*
+Allow: /theme/*
+Allow: /tag/*
+Allow: /azkara
+Allow: /tutorials
+Allow: /tutoriels
+Allow: /klcj
+
+# Disallow private/admin pages
+Disallow: /admin/
+Disallow: /profile
+Disallow: /study-group/
+Disallow: /login
+Disallow: /register
+Disallow: /reset-password
+
+# Sitemap location
+Sitemap: https://torademy.com/sitemap.xml
